@@ -9,7 +9,7 @@ export const QUEST_ICONS=["sword","helm","bow","leaf","column","flame","skull"] 
 export type QuestIconName = (typeof QUEST_ICONS)[number];
 
 export interface Quest{
-    id:string;
+    id:string;  
     title:string;
     description:string;
     requiredRank:Rank;
