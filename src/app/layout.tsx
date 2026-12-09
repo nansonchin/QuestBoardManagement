@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Cinzel, Crimson_Pro } from "next/font/google";
+import { PaperFilters } from "@/components/ui/PaperFilters";
 
 const cinzel = Cinzel({
   subsets: ["latin"],
@@ -20,7 +21,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cinzel.variable} ${crimson.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <PaperFilters/>
+        {children}
+        </body>
     </html>
   );
 }
