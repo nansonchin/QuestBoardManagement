@@ -1,0 +1,128 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Rank {
+  F
+  E
+  D
+  C
+  B
+  A
+  S
+}
+
+enum QuestStatus {
+  POSTED
+  ACCEPTED
+  RUNNING
+  REVIEW
+  CLEARED
+}
+
+enum QuestIcon {
+  sword
+  helm
+  bow
+  leaf
+  column
+  flame
+  skull
+}
+
+enum GuildRole {
+  MASTER
+  LEADER
+  ADVENTURER
+  GUEST
+}
+
+model User {
+  id          String        @id @default(cuid())
+  email       String        @unique
+  name        String
+  rank        Rank          @default(F)
+  exp         Int           @default(0)
+  gold        Int           @default(0)
+  createdAt   DateTime      @default(now())
+  memberships GuildMember[]
+  questLinks  QuestMember[]
+  activities  QuestActivity[]
+}
+
+model Guild {
+  id        String        @id @default(cuid())
+  name      String
+  createdAt DateTime      @default(now())
+  members   GuildMember[]
+  quests    Quest[]
+}
+
+model GuildMember {
+  guildId  String
+  userId   String
+  role     GuildRole @default(ADVENTURER)
+  joinedAt DateTime  @default(now())
+  guild    Guild     @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([guildId, userId])
+  @@index([userId])
+}
+
+model Quest {
+  id           String          @id @default(cuid())
+  guildId      String
+  title        String
+  description  String
+  requiredRank Rank
+  difficulty   Int
+  minPartySize Int             @default(1)
+  maxPartySize Int             @default(1)
+  rewardGold   Int             @default(0)
+  rewardExp    Int             @default(0)
+  deadline     DateTime?
+  status       QuestStatus     @default(POSTED)
+  urgent       Boolean         @default(false)
+  icon         QuestIcon       @default(sword)
+  imageUrl     String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  guild        Guild           @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  members      QuestMember[]
+  activities   QuestActivity[]
+
+  @@index([guildId, status])
+}
+
+model QuestMember {
+  questId  String
+  userId   String
+  isLeader Boolean  @default(false)
+  joinedAt DateTime @default(now())
+  quest    Quest    @relation(fields: [questId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([questId, userId])
+  @@index([userId])
+}
+
+model QuestActivity {
+  id        String   @id @default(cuid())
+  questId   String
+  actorId   String
+  action    String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  quest     Quest    @relation(fields: [questId], references: [id], onDelete: Cascade)
+  actor     User     @relation(fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@index([questId, createdAt])
+}
