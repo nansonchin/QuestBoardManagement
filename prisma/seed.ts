@@ -1,9 +1,9 @@
 // prisma/seed.ts
-import { PrismaClient, type QuestIcon, type Rank } from "@prisma/client";
+import { PrismaClient, type QuestIcon, type QuestStatus, type Rank } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
-export const DEMO_EMAIL = "chin@guild.dev";
+const CHIN = "chin@guild.dev";
 
 interface SeedQuest {
   title: string;
@@ -16,13 +16,14 @@ interface SeedQuest {
   rewardExp: number;
   deadline: string;
   urgent?: boolean;
+  status?: QuestStatus;
   icon: QuestIcon;
   members: string[]; // emails; the first one is the party leader
 }
 
 const QUESTS: SeedQuest[] = [
   {
-    title: "Dragon Nest Investigation", icon: "flame", urgent: true, requiredRank: "S", difficulty: 5,
+    title: "Dragon Nest Investigation", icon: "flame", urgent: true, status: "ACCEPTED", requiredRank: "S", difficulty: 5,
     description: "A dragon has been spotted near the northern volcano. Confirm the nest location and report back alive.",
     minPartySize: 3, maxPartySize: 5, rewardGold: 5000, rewardExp: 2000, deadline: "2026-12-31",
     members: ["alice@guild.dev", "eve@guild.dev"],
@@ -34,22 +35,40 @@ const QUESTS: SeedQuest[] = [
     members: [],
   },
   {
-    title: "Sunken Ruins Escort", icon: "column", requiredRank: "A", difficulty: 4,
+    title: "Sunken Ruins Escort", icon: "column", status: "ACCEPTED", requiredRank: "A", difficulty: 4,
     description: "Escort a team of scholars into the sunken ruins. Three days. A healer is strongly recommended.",
     minPartySize: 3, maxPartySize: 4, rewardGold: 2400, rewardExp: 900, deadline: "2026-12-20",
     members: ["bob@guild.dev"],
   },
   {
-    title: "Goblin King Subjugation", icon: "helm", requiredRank: "B", difficulty: 3,
+    title: "Goblin King Subjugation", icon: "helm", status: "ACCEPTED", requiredRank: "B", difficulty: 3,
     description: "A goblin army has appeared near the northern village. Beware of night raids.",
     minPartySize: 3, maxPartySize: 5, rewardGold: 1000, rewardExp: 500, deadline: "2026-12-31",
     members: ["bob@guild.dev", "alice@guild.dev"],
   },
   {
-    title: "Silver Wolf Pack", icon: "bow", requiredRank: "C", difficulty: 2,
+    title: "Silver Wolf Pack", icon: "bow", status: "ACCEPTED", requiredRank: "C", difficulty: 2,
     description: "Silver wolves keep attacking merchant caravans. Drive them away from the main road.",
     minPartySize: 2, maxPartySize: 3, rewardGold: 600, rewardExp: 260, deadline: "2026-12-18",
     members: ["david@guild.dev"],
+  },
+  {
+    title: "Bridge Toll Bandits", icon: "sword", status: "RUNNING", requiredRank: "C", difficulty: 2,
+    description: "Bandits are charging illegal tolls at the old stone bridge. Make them stop.",
+    minPartySize: 2, maxPartySize: 3, rewardGold: 450, rewardExp: 200, deadline: "2026-12-22",
+    members: ["david@guild.dev", CHIN],
+  },
+  {
+    title: "Cellar Rat Extermination", icon: "bow", status: "REVIEW", requiredRank: "F", difficulty: 1,
+    description: "The tavern cellar is overrun with giant rats. Report to the guild master when done.",
+    minPartySize: 1, maxPartySize: 2, rewardGold: 120, rewardExp: 60, deadline: "2026-12-12",
+    members: ["david@guild.dev"],
+  },
+  {
+    title: "Lost Cat Search", icon: "leaf", status: "CLEARED", requiredRank: "F", difficulty: 1,
+    description: "The baker's cat has been missing for three days. Last seen near the east gate.",
+    minPartySize: 1, maxPartySize: 1, rewardGold: 40, rewardExp: 20, deadline: "2026-12-05",
+    members: [CHIN],
   },
   {
     title: "Moonleaf Gathering", icon: "leaf", requiredRank: "F", difficulty: 1,
@@ -72,7 +91,7 @@ async function main() {
     { email: "alice@guild.dev", name: "Alice", rank: "S" as Rank, role: "MASTER" as const },
     { email: "eve@guild.dev", name: "Eve", rank: "S" as Rank, role: "LEADER" as const },
     { email: "bob@guild.dev", name: "Bob", rank: "A" as Rank, role: "ADVENTURER" as const },
-    { email: DEMO_EMAIL, name: "Chin", rank: "B" as Rank, role: "ADVENTURER" as const },
+    { email: CHIN, name: "Chin", rank: "B" as Rank, role: "ADVENTURER" as const },
     { email: "david@guild.dev", name: "David", rank: "C" as Rank, role: "ADVENTURER" as const },
   ];
 
@@ -99,6 +118,7 @@ async function main() {
         rewardExp: q.rewardExp,
         deadline: new Date(q.deadline),
         urgent: q.urgent ?? false,
+        status: q.status ?? "POSTED",
         icon: q.icon,
         members: {
           create: q.members.map((email, i) => ({ userId: userIdByEmail.get(email)!, isLeader: i === 0 })),

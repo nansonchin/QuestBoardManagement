@@ -144,3 +144,47 @@ body {
 .accept-stamp:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
 .accept-stamp:disabled { cursor: not-allowed; color: #6b6b60; border-color: #6b6b60; }
 .accept-error { margin: 4px 0 0; font: italic 600 13px/1.25 var(--font-crimson), Georgia, serif; color: var(--stamp); }
+
+/* append to: src/app/globals.css */
+
+/* ---------- View tabs and user switcher ---------- */
+.guild-tabs { display: flex; }
+.guild-tabs a { padding: 7px 18px; color: var(--brass); font: 600 14px var(--font-cinzel), Georgia, serif; letter-spacing: 0.14em; text-decoration: none; background: var(--green-2); border: 1px solid var(--brass-2); }
+.guild-tabs a + a { border-left: 0; }
+.guild-tabs a[aria-current="page"] { color: var(--paper); border-color: var(--brass); background: linear-gradient(var(--green), var(--green-2)); box-shadow: inset 0 -2px 0 var(--brass); }
+.guild-tabs a:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+.user-switcher { display: flex; align-items: center; gap: 8px; color: var(--brass); font-size: 15px; }
+.user-switcher select { padding: 3px 8px; color: var(--paper); font: inherit; background: var(--green-2); border: 1px solid var(--brass-2); border-radius: 2px; }
+
+/* ---------- Kanban ---------- */
+.kb-notice { min-height: 1.6em; margin: 0 0 14px; text-align: center; font: italic 600 15px var(--font-crimson), Georgia, serif; color: #d6c08a; }
+.kb-notice[data-type="error"] { color: #eaa59d; }
+.kb-notice[data-type="ok"] { color: #c9d8a8; }
+.kb { display: grid; grid-template-columns: repeat(5, minmax(200px, 1fr)); gap: 14px; padding: 4px 4px 12px; overflow-x: auto; }
+.kb-col { display: flex; flex-direction: column; min-height: 400px; background: rgb(18 11 7 / 0.34); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.4), inset 0 0 26px rgb(0 0 0 / 0.4); transition: opacity 0.15s, box-shadow 0.15s; }
+.kb-col h4 { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 10px 12px; color: #e2cfa0; font: 600 15px var(--font-cinzel), Georgia, serif; letter-spacing: 0.14em; border-bottom: 1px dashed rgb(226 207 160 / 0.35); }
+.kb-col h4 b { padding: 0 8px; color: #c9bda0; font: 600 13px var(--font-crimson), Georgia, serif; border: 1px solid var(--brass-2); border-radius: 10px; }
+.kb-col[data-mode="ok"] { box-shadow: 0 0 0 2px var(--brass), 0 0 18px rgb(255 208 138 / 0.35); }
+.kb-col[data-mode="no"] { opacity: 0.4; }
+.kb-col[data-over] { background: rgb(201 168 92 / 0.16); }
+.kb-drop { display: flex; flex: 1; flex-direction: column; gap: 14px; min-height: 120px; padding: 12px 10px; }
+
+/* ---------- Compact torn notice for the Kanban ---------- */
+.paper-chip { position: relative; isolation: isolate; display: grid; grid-template-columns: 30px 1fr; gap: 3px 8px; padding: 12px 12px 9px; color: var(--ink); cursor: grab; touch-action: manipulation; transform: rotate(var(--tilt, 0deg)); }
+.paper-chip::before, .paper-chip::after { content: ""; position: absolute; inset: -3px; z-index: -1; pointer-events: none; }
+.paper-chip::before { background: radial-gradient(circle at 18% 14%, rgb(255 255 255 / 0.4), transparent 55%), radial-gradient(circle at 88% 90%, rgb(120 80 30 / 0.3), transparent 45%), linear-gradient(165deg, var(--paper-a, var(--paper)), var(--paper-b, var(--paper-2))); }
+.paper-chip::after { z-index: -2; background: #000; opacity: 0.5; transform: translate(2px, 6px); }
+.paper-chip[data-variant="1"] { --paper-a: #e9d9b4; --paper-b: #cfba88; }
+.paper-chip[data-variant="2"] { --paper-a: #f3e9d6; --paper-b: #ddcdaa; }
+.paper-chip[data-variant="0"]::before { filter: url(#paper-0); clip-path: polygon(2% 2%, 48% 0, 100% 2%, 99% 40%, 100% 62%, 97% 100%, 80% 97%, 66% 100%, 52% 96%, 37% 100%, 20% 97%, 8% 100%, 1% 96%, 0 50%); }
+.paper-chip[data-variant="1"]::before { filter: url(#paper-1); clip-path: polygon(7% 0, 30% 2%, 64% 0, 100% 1%, 98% 55%, 100% 100%, 74% 98%, 56% 100%, 40% 94%, 26% 100%, 0 98%, 2% 60%, 0 18%); }
+.paper-chip[data-variant="2"]::before { filter: url(#paper-2); clip-path: polygon(0 2%, 22% 0, 46% 3%, 100% 0, 98% 24%, 100% 30%, 99% 100%, 70% 97%, 48% 100%, 21% 96%, 2% 100%); }
+.paper-chip:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+.paper-chip[data-dragging] { opacity: 0.35; }
+.paper-chip[data-overlay] { cursor: grabbing; transform: rotate(2deg) scale(1.03); }
+.chip-icon { grid-row: span 2; color: #4a3a28; }
+.chip-icon svg { width: 28px; }
+.chip-title { margin: 0; padding-right: 30px; font: 600 13.5px / 1.25 var(--font-cinzel), Georgia, serif; }
+.paper-chip .rank-stamp { top: 8px; right: 8px; width: 26px; height: 26px; font-size: 13px; }
+.chip-foot { grid-column: 2; display: flex; align-items: center; gap: 8px; color: #6a4a14; font: 600 12px var(--font-cinzel), Georgia, serif; }
+.chip-mine { padding: 0 4px; color: var(--stamp); border: 1px solid var(--stamp); }
