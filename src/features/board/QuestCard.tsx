@@ -1,11 +1,12 @@
 import { Quest } from "@/domain/quest/types";
-import { CSSProperties } from "react";
+import { CSSProperties, ReactNode } from "react";
 import { paperTilt, paperVariant } from "./paper";
 import { QuestIcon } from "@/components/ui/QuestIcon";
 
 interface QuestCardProps{
     quest:Quest;
-    locked?:boolean
+    locked?:boolean;
+    action?:ReactNode
 }
 
 function PartySlots({filled,max}:{filled:number,max:number}){
@@ -18,7 +19,7 @@ function PartySlots({filled,max}:{filled:number,max:number}){
     )
 }
 
-export function QuestCard({quest,locked=false}:QuestCardProps){
+export function QuestCard({quest,locked=false,action}:QuestCardProps){
     const style ={"--tilt":`${paperTilt(quest.id)}deg`} as CSSProperties
 
     return (
@@ -32,10 +33,11 @@ export function QuestCard({quest,locked=false}:QuestCardProps){
             </div>
             <div className="paper-lines" aria-hidden="true"/>
             <div className="paper-foot">
-                <span>{quest.rewardGold}</span>
+                <span>{quest.rewardGold} gold</span>
                 <PartySlots filled={quest.memberIds.length} max={quest.maxPartySize}/>
             </div>
-            {locked && <span className="lock-strap">Rank {quest.requiredRank}</span>}
+            {action}
+            {locked && <span className="lock-strap">Rank {quest.requiredRank}+</span>}
         </article>
     )
 }
