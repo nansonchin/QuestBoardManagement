@@ -23,6 +23,7 @@ export interface Quest{
     urgent:boolean;
     icon:QuestIconName;
     memberIds:string[]
+    imageUrl?:string|null
 }
 
 export interface Adventurer{

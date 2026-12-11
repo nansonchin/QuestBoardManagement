@@ -18,21 +18,15 @@ function ChipBody({ quest, mine }: { quest: Quest; mine: boolean }) {
   return (
     <>
       <span className="chip-icon">
-        <QuestIcon name={quest.icon} />
+        <QuestArt quest={quest} />
       </span>
       <h3 className="chip-title">{quest.title}</h3>
-      <span
-        className="rank-stamp"
-        data-rank={quest.requiredRank}
-        aria-label={`Required rank ${quest.requiredRank}`}
-      >
+      <span className="rank-stamp" data-rank={quest.requiredRank} aria-label={`Required rank ${quest.requiredRank}`}>
         {quest.requiredRank}
       </span>
       <div className="chip-foot">
         <span>{quest.rewardGold} gold</span>
-        <span
-          aria-label={`${quest.memberIds.length} of ${quest.maxPartySize} party members`}
-        >
+        <span aria-label={`${quest.memberIds.length} of ${quest.maxPartySize} party members`}>
           {quest.memberIds.length}/{quest.maxPartySize}
         </span>
         {mine && <span className="chip-mine">Joined</span>}
@@ -40,6 +34,7 @@ function ChipBody({ quest, mine }: { quest: Quest; mine: boolean }) {
     </>
   );
 }
+
 
 function DraggableChip({ quest, mine }: { quest: Quest; mine: boolean }) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({

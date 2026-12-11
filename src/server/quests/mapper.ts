@@ -1,7 +1,9 @@
 import { Adventurer, Quest } from "@/domain/quest/types";
 import { Prisma } from "@prisma/client";
+
 export const questInclude = { members: { select: { userId: true } } } satisfies Prisma.QuestInclude;
 export type QuestRow = Prisma.QuestGetPayload<{ include: typeof questInclude }>;
+
 
 export function toDomainQuest(row: QuestRow): Quest {
   return {
@@ -18,6 +20,7 @@ export function toDomainQuest(row: QuestRow): Quest {
     status: row.status,
     urgent: row.urgent,
     icon: row.icon,
+    imageUrl: row.imageUrl,
     memberIds: row.members.map((m) => m.userId),
   };
 }
