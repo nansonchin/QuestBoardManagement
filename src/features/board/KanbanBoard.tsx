@@ -1,3 +1,4 @@
+"use client"
 import { Quest, QUEST_STATUSES, QuestStatus } from "@/domain/quest/types";
 import { QuestIcon } from "@/components/ui/QuestIcon";
 import { DndContext, DragEndEvent, DragOverEvent, DragOverlay, DragStartEvent, KeyboardSensor, PointerSensor, pointerWithin, TouchSensor, useDraggable, useDroppable, useSensor, useSensors } from "@dnd-kit/core";
@@ -7,6 +8,7 @@ import { STATUS_LABELS } from "@/domain/workflow/transitions";
 import { Actor } from "@/domain/guilds/type";
 import { moveQuestAction } from "./actions";
 import { canMoveQuest, previewMove } from "@/domain/workflow/guard";
+import { QuestArt } from "@/components/ui/QuestArt";
 
 const isStatus = (value: unknown): value is QuestStatus =>
   typeof value == "string" &&

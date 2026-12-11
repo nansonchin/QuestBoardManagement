@@ -1,11 +1,22 @@
+import Link from "next/link";
 import { BoardView } from "@/features/board/BoardView";
-import { MOCK_ADVENTURER, MOCK_QUESTS } from "@/features/board/mock-data";
+import { KanbanBoard } from "@/features/board/KanbanBoard";
+import { UserSwitch } from "@/features/board/UserSwitcher";
+import { ReceptionCounter } from "@/features/reception/ReceptionCounter";
 import { getDefaultGuild, listGuildQuests } from "@/server/quests/queries";
-import { getDemoAdventurer } from "@/server/users/queries";
+import { listGuildPeople } from "@/server/users/queries";
+import { getCurrentActor } from "@/server/users/session";
 
-export default async function Home() {
-  const guild = await getDefaultGuild()
-  const [quests,adventurer] = await Promise.all([listGuildQuests(guild.id),getDemoAdventurer()])
+export const instant = false;
+
+export default async function Home({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
+  const { view } = await searchParams;
+  const mode = view === "board" ? "board" : "kanban";
+
+  const guild = await getDefaultGuild();
+  const actor = await getCurrentActor(guild.id);
+  const [quests, people] = await Promise.all([listGuildQuests(guild.id), listGuildPeople(guild.id)]);
+
   return (
     <>
       <header className="guild-header">
@@ -13,14 +24,23 @@ export default async function Home() {
           {guild.name}
           <small>Quest Board</small>
         </h1>
-        <p className="guild-header__me">{adventurer.name} &middot; Rank {adventurer.rank}</p>
+        <nav className="guild-tabs" aria-label="Views">
+          <Link href="/?view=kanban" aria-current={mode === "kanban" ? "page" : undefined}>
+            Kanban
+          </Link>
+          <Link href="/?view=board" aria-current={mode === "board" ? "page" : undefined}>
+            Bounty Board
+          </Link>
+        </nav>
+        <UserSwitch people={people} currentId={actor.id} />
       </header>
       <main className="board-wrap">
         <div className="board-frame">
-          <p className="borad-inscription">Guild  Notices</p>
-          <BoardView quests={quests} adventurer={adventurer}/>
+          <p className="board-inscription">{mode === "kanban" ? "Quest Progress" : "Guild Notices"}</p>
+          {mode === "kanban" ? <KanbanBoard quests={quests} actor={actor} /> : <BoardView quests={quests} adventurer={actor} />}
         </div>
       </main>
+      <ReceptionCounter key={actor.id} actor={actor} />
     </>
   );
 }
