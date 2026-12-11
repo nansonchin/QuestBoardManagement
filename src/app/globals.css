@@ -188,3 +188,40 @@ body {
 .paper-chip .rank-stamp { top: 8px; right: 8px; width: 26px; height: 26px; font-size: 13px; }
 .chip-foot { grid-column: 2; display: flex; align-items: center; gap: 8px; color: #6a4a14; font: 600 12px var(--font-cinzel), Georgia, serif; }
 .chip-mine { padding: 0 4px; color: var(--stamp); border: 1px solid var(--stamp); }
+
+
+/* ---------- Quest images ---------- */
+.paper-art img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.35) contrast(0.95); }
+.chip-icon img { display: block; width: 30px; height: 30px; object-fit: cover; filter: sepia(0.35) contrast(0.95); border: 1px solid rgb(42 32 23 / 0.4); }
+
+/* ---------- Reception counter ---------- */
+.reception { position: fixed; right: max(8px, 2vw); bottom: 0; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; max-width: min(300px, 92vw); }
+.reception-say { position: relative; margin: 0 6px 14px 0; padding: 14px 14px 10px; color: var(--paper); font-size: 15px; background: rgb(14 22 20 / 0.9); border: 1px solid var(--brass); outline: 1px solid rgb(201 168 92 / 0.35); outline-offset: 3px; }
+.reception-say::before { content: attr(data-speaker); position: absolute; top: -11px; left: 10px; padding: 0 10px; color: var(--brass); font: 600 12px var(--font-cinzel), Georgia, serif; background: var(--green); border: 1px solid var(--brass); }
+.reception-figure { position: relative; }
+.receptionist-img { display: block; width: min(240px, 46vw); height: auto; filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.6)); }
+.receptionist-missing { width: 220px; padding: 18px 14px; color: #d6c08a; font-size: 14px; text-align: center; background: rgb(0 0 0 / 0.4); border: 1px dashed var(--brass-2); }
+.reception-sign { position: absolute; right: 6px; bottom: 10px; padding: 5px 12px; color: #4a3210; font: 700 12px var(--font-cinzel), Georgia, serif; letter-spacing: 0.08em; cursor: pointer; background: linear-gradient(#ecd28c, #c9a85c); border: 1px solid #6b4a1a; box-shadow: 0 3px 0 rgb(0 0 0 / 0.5); }
+.reception-sign:hover { filter: brightness(1.08); }
+.reception-sign:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+
+.reception-dialog { width: min(640px, calc(100vw - 24px)); max-height: 92vh; padding: 0; color: var(--ink); background: transparent; border: 0; }
+.reception-dialog::backdrop { background: rgb(6 9 12 / 0.78); }
+.reception-form { max-height: 92vh; padding: 26px clamp(18px, 4vw, 32px); overflow: auto; background: radial-gradient(circle at 15% 10%, rgb(255 255 255 / 0.35), transparent 50%), linear-gradient(165deg, var(--paper), var(--paper-2)); outline: 1px solid var(--brass-2); outline-offset: -9px; box-shadow: 0 20px 60px #000; }
+.reception-form h2 { margin: 0 0 6px; font: 600 21px var(--font-cinzel), Georgia, serif; letter-spacing: 0.05em; }
+.reception-form .form-hint { margin: 0 0 12px; font-size: 15px; color: #5a4a2a; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.form-grid .wide { grid-column: 1 / -1; }
+.field { margin: 10px 0 0; }
+.field label { display: block; margin-bottom: 2px; font: 600 14px var(--font-crimson), Georgia, serif; }
+.field input, .field select, .field textarea { width: 100%; padding: 6px 8px; color: var(--ink); font: inherit; background: rgb(255 255 255 / 0.4); border: 1px solid var(--brass-2); border-radius: 2px; }
+.field textarea { min-height: 96px; resize: vertical; }
+.field input[type="checkbox"] { width: auto; margin-right: 8px; }
+.field-error { margin: 2px 0 0; color: var(--stamp); font: italic 600 13px var(--font-crimson), Georgia, serif; }
+.image-preview { display: grid; place-items: center; height: 120px; margin-top: 8px; overflow: hidden; color: #6b5a3a; font-size: 14px; background: rgb(120 90 40 / 0.1); border: 1px dashed var(--brass-2); }
+.image-preview img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.35) contrast(0.95); }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+.btn-stamp { padding: 8px 20px; color: var(--paper); font: 600 15px var(--font-cinzel), Georgia, serif; letter-spacing: 0.1em; cursor: pointer; background: linear-gradient(var(--green), var(--green-2)); border: 1px solid var(--brass); border-radius: 2px; box-shadow: 0 2px 0 rgb(0 0 0 / 0.5); }
+.btn-stamp:disabled { opacity: 0.55; cursor: wait; }
+.btn-ghost { padding: 8px 20px; color: var(--ink); font: 600 15px var(--font-cinzel), Georgia, serif; cursor: pointer; background: none; border: 1px solid var(--brass-2); border-radius: 2px; }
+@media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } .reception { max-width: 62vw; } }
