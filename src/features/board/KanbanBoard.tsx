@@ -1,14 +1,16 @@
 "use client"
 import { Quest, QUEST_STATUSES, QuestStatus } from "@/domain/quest/types";
 import { QuestIcon } from "@/components/ui/QuestIcon";
-import { DndContext, DragEndEvent, DragOverEvent, DragOverlay, DragStartEvent, KeyboardSensor, PointerSensor, pointerWithin, TouchSensor, useDraggable, useDroppable, useSensor, useSensors } from "@dnd-kit/core";
+import { DndContext, DragEndEvent, DragOverEvent, DragOverlay, DragStartEvent, KeyboardCode, KeyboardSensor, PointerSensor, pointerWithin, TouchSensor, useDraggable, useDroppable, useSensor, useSensors } from "@dnd-kit/core";
 import { paperTilt, paperVariant } from "./paper";
-import { CSSProperties, ReactNode, useOptimistic, useState, useTransition } from "react";
+import { CSSProperties, ReactNode, useOptimistic, useState, useTransition, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { STATUS_LABELS } from "@/domain/workflow/transitions";
 import { Actor } from "@/domain/guilds/type";
 import { moveQuestAction } from "./actions";
 import { canMoveQuest, previewMove } from "@/domain/workflow/guard";
 import { QuestArt } from "@/components/ui/QuestArt";
+import { useRouter } from "next/navigation";
+import { boardUrl } from "./url";
 
 const isStatus = (value: unknown): value is QuestStatus =>
   typeof value == "string" &&
@@ -39,9 +41,13 @@ function ChipBody({ quest, mine }: { quest: Quest; mine: boolean }) {
 
 
 function DraggableChip({ quest, mine }: { quest: Quest; mine: boolean }) {
+  const router = useRouter()
+
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
     id: quest.id,
   });
+  const dragKeyDown = listeners?.onKeyDown as ((event: ReactKeyboardEvent<HTMLElement>) => void) | undefined;
+  const open =()=>router.push(boardUrl("kanban",quest.id),{scroll:false})
   return (
     <div
       ref={setNodeRef}
@@ -51,6 +57,15 @@ function DraggableChip({ quest, mine }: { quest: Quest; mine: boolean }) {
       style={{ "--tilt": `${paperTilt(quest.id)}deg` } as CSSProperties}
       {...listeners}
       {...attributes}
+      onClick={open}
+      onKeyDown={(event)=>{
+        if(event.key==="Enter"){
+          event.preventDefault()
+          open()
+        }else{
+          dragKeyDown?.(event)
+        }
+      }}
     >
       <ChipBody quest={quest} mine={mine} />
     </div>
@@ -108,7 +123,7 @@ export function KanbanBoard({ quests, actor }: { quests: Quest[]; actor: Actor }
     const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 180, tolerance: 8 } }),
-    useSensor(KeyboardSensor),
+    useSensor(KeyboardSensor, { keyboardCodes: { start: [KeyboardCode.Space], cancel: [KeyboardCode.Esc], end: [KeyboardCode.Space] } }),
   );
 
   const activeQuest = optimisticQuests.find((q) => q.id === activeId) ?? null;

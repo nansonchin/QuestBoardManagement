@@ -2,11 +2,13 @@ import { Quest } from "@/domain/quest/types";
 import { CSSProperties, ReactNode } from "react";
 import { paperTilt, paperVariant } from "./paper";
 import { QuestIcon } from "@/components/ui/QuestIcon";
+import Link from "next/link";
 
 interface QuestCardProps{
     quest:Quest;
     locked?:boolean;
-    action?:ReactNode
+    action?:ReactNode;
+    href?:string;
 }
 
 function PartySlots({filled,max}:{filled:number,max:number}){
@@ -19,7 +21,7 @@ function PartySlots({filled,max}:{filled:number,max:number}){
     )
 }
 
-export function QuestCard({quest,locked=false,action}:QuestCardProps){
+export function QuestCard({quest,locked=false,action, href}:QuestCardProps){
     const style ={"--tilt":`${paperTilt(quest.id)}deg`} as CSSProperties
 
     return (
@@ -27,7 +29,15 @@ export function QuestCard({quest,locked=false,action}:QuestCardProps){
             <i className="tack"/>
             <span className="rank-stamp" data-rank={quest.requiredRank} aria-label={`Require rank ${quest.requiredRank}`}>{quest.requiredRank}</span>
             {quest.urgent && <span className="urgent-mark">Emergency</span>}
-            <h3 className="paper-title">{quest.title}</h3>
+           <h3 className="paper-title">
+        {href ? (
+          <Link href={href} scroll={false}>
+            {quest.title}
+          </Link>
+        ) : (
+          quest.title
+        )}
+      </h3>
             <div className="paper-art">
                 <QuestIcon name={quest.icon}/>
             </div>

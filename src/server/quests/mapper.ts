@@ -4,7 +4,6 @@ import { Prisma } from "@prisma/client";
 export const questInclude = { members: { select: { userId: true } } } satisfies Prisma.QuestInclude;
 export type QuestRow = Prisma.QuestGetPayload<{ include: typeof questInclude }>;
 
-
 export function toDomainQuest(row: QuestRow): Quest {
   return {
     id: row.id,

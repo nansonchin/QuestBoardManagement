@@ -6,6 +6,7 @@ import {
 import { Adventurer, Quest, Rank } from "@/domain/quest/types";
 import { QuestCard } from "./QuestCard";
 import { AcceptQuestButton } from "./AcceptQuestButton";
+import { boardUrl } from "./url";
 
 interface Zone {
   id: string;
@@ -39,34 +40,25 @@ function acceptControl(quest: Quest, result: RuleResult) {
   );
 }
 
-export function BoardView({
-  quests,
-  adventurer,
-}: {
-  quests: Quest[];
-  adventurer: Adventurer;
-}) {
+
+export function BoardView({ quests, adventurer }: { quests: Quest[]; adventurer: Adventurer }) {
   return (
     <>
       {ZONES.map((zone) => {
-        const zoneQuests = quests.filter((q) =>
-          zone.ranks.includes(q.requiredRank),
-        );
+        const zoneQuests = quests.filter((q) => zone.ranks.includes(q.requiredRank));
         return (
           <section key={zone.id} className="zone" aria-label={zone.label}>
-            <div className="zone-rail">
+            <div className="zone-rail" data-zone={zone.id}>
               <span>{zone.label}</span>
             </div>
             {zoneQuests.length === 0 ? (
-              <p className="zone-empty">No quests posted in this section</p>
+              <p className="zone-empty">No quests posted in this section.</p>
             ) : (
               <div className="card-grid">
                 {zoneQuests.map((quest) => {
-                  const result = canAcceptQuest(adventurer, quest);
-                  const locked = !result.ok && result.code === "RANK_TOO_LOW";
-                  return (
-                    <QuestCard key={quest.id} quest={quest} locked={locked} action={acceptControl(quest,result)}/>
-                  );
+                  const verdict = canAcceptQuest(adventurer, quest);
+                  const locked = !verdict.ok && verdict.code === "RANK_TOO_LOW";
+                  return <QuestCard key={quest.id} quest={quest} locked={locked} action={acceptControl(quest, verdict)} href={boardUrl("board", quest.id)} />;
                 })}
               </div>
             )}
