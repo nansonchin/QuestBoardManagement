@@ -72,11 +72,8 @@ export async function authenticate(input: {
 }): Promise<AuthenticateResult> {
   const email = normalizeEmail(input.email);
 
-  const recentFailures = await db.loginFailure.count({
-    where: {
-      email,
-      createdAt: { gte: new Date(Date.now() - FAILURE_WINDOW_MS) },
-    },
+ const recentFailures = await db.loginFailure.count({
+    where: { email, createdAt: { gte: new Date(Date.now() - FAILURE_WINDOW_MS) } },
   });
 
   if (recentFailures >= MAX_FAILURES) {
