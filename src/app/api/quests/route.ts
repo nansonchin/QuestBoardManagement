@@ -1,5 +1,6 @@
 import { canPostQuest } from "@/domain/guilds/permissions";
 import { createQuestSchema } from "@/domain/quest/create-quest-schema";
+import { getActorOrNull } from "@/server/auth/current-actor";
 import { createQuest, CreateQuestFailureCode } from "@/server/quests/create-quest";
 import { getDefaultGuild } from "@/server/quests/queries";
 import { getCurrentActor } from "@/server/users/session";
@@ -27,7 +28,8 @@ function errorResponse(
 
 export async function POST(request: Request) {
   const guild = await getDefaultGuild();
-  const actor = await getCurrentActor(guild.id);
+  const actor = await getActorOrNull(guild.id);
+  if(!actor)return errorResponse(401, "UNAUTHENTICATED", "Please sign in to post a quest.");
 
   const permission = canPostQuest(actor);
   if (!permission.ok)
