@@ -1,5 +1,7 @@
 // prisma/seed.ts
 import { PrismaClient, type QuestIcon, type QuestStatus, type Rank } from "@prisma/client";
+import { DEMO_PASSWORD } from "../src/server/auth/demo";
+import { hashPassword } from "../src/server/auth/password";
 
 const prisma = new PrismaClient();
 
@@ -80,6 +82,8 @@ const QUESTS: SeedQuest[] = [
 
 async function main() {
   // Development seed: wipe and recreate. Never run this against production data.
+  await prisma.session.deleteMany();
+  await prisma.loginFailure.deleteMany();
   await prisma.questActivity.deleteMany();
   await prisma.questMember.deleteMany();
   await prisma.quest.deleteMany();
@@ -97,9 +101,10 @@ async function main() {
 
   const guild = await prisma.guild.create({ data: { name: "Dawnbreak Guild" } });
 
+  const passwordHash = await hashPassword(DEMO_PASSWORD);
   const userIdByEmail = new Map<string, string>();
   for (const p of people) {
-    const user = await prisma.user.create({ data: { email: p.email, name: p.name, rank: p.rank } });
+    const user = await prisma.user.create({ data: { email: p.email, name: p.name, rank: p.rank, passwordHash } });
     userIdByEmail.set(p.email, user.id);
     await prisma.guildMember.create({ data: { guildId: guild.id, userId: user.id, role: p.role } });
   }

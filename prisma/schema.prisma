@@ -51,10 +51,12 @@ model User {
   rank        Rank          @default(F)
   exp         Int           @default(0)
   gold        Int           @default(0)
+  passwordHash String?
   createdAt   DateTime      @default(now())
   memberships GuildMember[]
   questLinks  QuestMember[]
   activities  QuestActivity[]
+  sessions    Session[]
 }
 
 model Guild {
@@ -125,4 +127,24 @@ model QuestActivity {
   actor     User     @relation(fields: [actorId], references: [id], onDelete: Cascade)
 
   @@index([questId, createdAt])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model LoginFailure {
+  id        String   @id @default(cuid())
+  email     String
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
 }

@@ -262,3 +262,22 @@ body {
 .drawer-message { margin: 8px 0 0; font: italic 600 14px var(--font-crimson), Georgia, serif; color: #3f5a2a; }
 .activity-list li { padding: 4px 0 4px 14px; border-left: 2px solid var(--brass-2); }
 .activity-list time { display: block; color: #6b5a3a; font-size: 13px; }
+
+
+/* ---------- Sign in / sign up ---------- */
+.auth-wrap { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+.auth-card { width: min(440px, 100%); padding: 30px clamp(20px, 5vw, 34px); color: var(--ink); background: radial-gradient(circle at 15% 10%, rgb(255 255 255 / 0.35), transparent 50%), linear-gradient(165deg, var(--paper), var(--paper-2)); outline: 1px solid var(--brass-2); outline-offset: -9px; box-shadow: 0 20px 60px #000; }
+.auth-card h1 { margin: 0 0 4px; font: 600 24px var(--font-cinzel), Georgia, serif; letter-spacing: 0.06em; }
+.auth-card p { margin: 0 0 12px; }
+.auth-card .btn-stamp { width: 100%; margin-top: 16px; }
+.auth-card .auth-alt { margin: 16px 0 0; text-align: center; font-size: 15px; }
+.auth-card .auth-alt a { color: var(--green); }
+.demo-accounts { margin-top: 20px; padding-top: 12px; font-size: 14px; border-top: 1px dashed var(--brass-2); }
+.demo-accounts p { margin: 0; }
+.demo-accounts ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.demo-accounts .btn-ghost { padding: 3px 10px; font-size: 12px; }
+
+/* ---------- Header user box ---------- */
+.user-box { display: flex; align-items: center; gap: 12px; color: var(--brass); font-size: 15px; }
+.user-box button { padding: 3px 12px; color: var(--brass); font: 600 12px var(--font-cinzel), Georgia, serif; letter-spacing: 0.1em; cursor: pointer; background: none; border: 1px solid var(--brass-2); border-radius: 2px; }
+.user-box button:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }

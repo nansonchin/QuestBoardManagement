@@ -2,18 +2,27 @@
 
 import { joinQuest, JoinQuestResult } from "@/domain/quest/join-quest";
 import { QUEST_STATUSES, QuestStatus } from "@/domain/quest/types";
+import { getActorOrNull } from "@/server/auth/current-actor";
 import { getDefaultGuild } from "@/server/quests/queries";
 import { transitionQuest, TransitionResult } from "@/server/quests/transition-quest";
 import { getDemoAdventurer } from "@/server/users/queries";
 import { getCurrentActor, setDemoUser } from "@/server/users/session";
 import { revalidatePath } from "next/cache";
 
-export async function acceptQuestAction(questId:string):Promise<JoinQuestResult>{
+const SIGN_IN_FIRST = { ok: false, code: "UNAUTHENTICATED", message: "Please sign in first." } as const;
+
+
+export async function acceptQuestAction(questId:string):Promise<JoinQuestResult | typeof SIGN_IN_FIRST>{
     if(typeof   questId!=="string" || questId.length === 0){
          return { ok: false, code: "QUEST_NOT_FOUND", message: "Quest not found." };
     }
-    const adventurer = await getDemoAdventurer();
-  const result = await joinQuest({ adventurerId: adventurer.id, questId });
+
+    const guild = await getDefaultGuild()
+    const actor = await  getActorOrNull(guild.id)
+    if(!actor){
+      return SIGN_IN_FIRST;
+    }
+  const result = await joinQuest({ adventurerId: actor.id, questId });
 
   if (result.ok) revalidatePath("/");
   return result;
@@ -25,7 +34,10 @@ export async function moveQuestAction(questId:string,to:QuestStatus):Promise<Tra
   }
 
   const guild = await getDefaultGuild();
-  const actor = await getCurrentActor(guild.id);
+  const actor = await getActorOrNull(guild.id);
+  if(!actor){
+    return SIGN_IN_FIRST
+  }
   const result = await transitionQuest({ actorId: actor.id, questId, to });
     revalidatePath("/");
   return result;
